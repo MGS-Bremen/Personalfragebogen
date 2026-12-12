@@ -310,6 +310,11 @@ function idError(input) {
   const weights=[2,1,2,5,7,1,2,1,2,1,2,1];
   let sum=0; [...digits].forEach((c,i)=>{const a=Number(c)*weights[i];sum+=Math.floor(a/10)+a%10;});
   if(sum%10!==Number(n[11])) return 'RV-Nummer: Prüfziffer ungültig.';
+  const birth = form.elements.namedItem('Geburtsdatum').value;
+  if (birth) {
+   const [year, month, day] = birth.split('-');
+   if (n.slice(2,8) !== day + month + year.slice(-2)) return 'RV-Nummer und Geburtsdatum stimmen nicht überein. Bitte beide Angaben prüfen.';
+  }
   input.value=n;
  }
  if(input.name==='PLZ_Ort' && !/^\d{5}\s+\S/.test(v)) return 'Bitte 5-stellige deutsche PLZ und Ort eingeben.';
